@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+
+android {
+    namespace "com.example.skin_disease_classifier" // เพิ่ม namespace ให้ตรงกับแพ็กเกจใน AndroidManifest.xml
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId "com.example.skin_disease_classifier"
+        minSdkVersion 21
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0"
+    }
+     compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    buildTypes {
+    release {
+        // เปิดการลดขนาดโค้ด (minifyEnabled) หากคุณต้องการลบ resource ที่ไม่ได้ใช้งาน
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+    debug {
+        // ปิดการลบ resource ที่ไม่ได้ใช้ในโหมด debug
+        shrinkResources false
+        minifyEnabled false
+    }
+}
+
+}
